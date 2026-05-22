@@ -63,7 +63,6 @@ const CommunityPage = () => (
           members,
           image,
           imagePosition,
-          theme,
           meetingCadence,
           location,
           whoFor,

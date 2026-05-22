@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import AuthFormLayout, { inputClass } from "../components/AuthFormLayout"
-import { useAuth } from "../context/AuthContext"
+import AuthFormLayout from "../components/AuthFormLayout"
+import { inputClass } from "../lib/formInputClass"
+import { useAuth } from "../hooks/useAuth"
 
 const RegisterPage = () => {
   const { register, user } = useAuth()

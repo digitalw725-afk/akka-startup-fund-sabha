@@ -1,43 +1,19 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import { getGrantById, themeStyles } from "../data/grantsCatalog"
 import { saveGrantApplication } from "../lib/grantApplications"
-import { useAuth } from "../context/AuthContext"
+import { inputClass } from "../lib/formInputClass"
+import { useAuth } from "../hooks/useAuth"
 
-const inputClass =
-  "w-full px-4 py-3 rounded-lg bg-zinc-900 border border-zinc-700 text-white placeholder:text-gray-500 focus:border-purple-500 focus:outline-none"
-
-const GrantApplyPage = () => {
-  const { grantId } = useParams()
-  const grant = grantId ? getGrantById(grantId) : undefined
-  const { user } = useAuth()
-
-  const [studentName, setStudentName] = useState("")
-  const [email, setEmail] = useState("")
+const GrantApplyForm = ({ grant, user }) => {
+  const [studentName, setStudentName] = useState(user?.name ?? "")
+  const [email, setEmail] = useState(user?.email ?? "")
   const [college, setCollege] = useState("")
   const [startupName, setStartupName] = useState("")
   const [stage, setStage] = useState("idea")
   const [pitch, setPitch] = useState("")
   const [error, setError] = useState("")
   const [sent, setSent] = useState(false)
-
-  useEffect(() => {
-    if (user) {
-      setStudentName((prev) => prev || user.name)
-      setEmail((prev) => prev || user.email)
-    }
-  }, [user])
-
-  if (!grant) {
-    return (
-      <div className="px-4 sm:px-8 py-20 text-center text-white max-w-lg mx-auto">
-        <h1 className="text-2xl font-bold">Grant not found</h1>
-        <Link to="/grants" className="akka-btn inline-block mt-6 bg-purple-600 text-white px-6 py-3 rounded-lg">
-          Back to all grants
-        </Link>
-      </div>
-    )
-  }
 
   const ts = themeStyles[grant.theme]
 
@@ -225,6 +201,25 @@ const GrantApplyPage = () => {
       </section>
     </div>
   )
+}
+
+const GrantApplyPage = () => {
+  const { grantId } = useParams()
+  const grant = grantId ? getGrantById(grantId) : undefined
+  const { user } = useAuth()
+
+  if (!grant) {
+    return (
+      <div className="px-4 sm:px-8 py-20 text-center text-white max-w-lg mx-auto">
+        <h1 className="text-2xl font-bold">Grant not found</h1>
+        <Link to="/grants" className="akka-btn inline-block mt-6 bg-purple-600 text-white px-6 py-3 rounded-lg">
+          Back to all grants
+        </Link>
+      </div>
+    )
+  }
+
+  return <GrantApplyForm key={`${grant.id}-${user?.id ?? "guest"}`} grant={grant} user={user} />
 }
 
 export default GrantApplyPage

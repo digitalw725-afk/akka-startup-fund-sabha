@@ -1,4 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { AuthContext } from "./authStore"
 import {
   clearSession,
   findUserByEmail,
@@ -12,7 +13,13 @@ import {
 } from "../lib/storage"
 import { buildRecommendations, REVIEW_MS_COMPLETE, REVIEW_MS_UNDER } from "../utils/matchRecommendations"
 
-const AuthContext = createContext(null)
+function loadUserFromSession() {
+  const session = getSession()
+  if (!session?.userId) return null
+  const u = findUserById(session.userId)
+  if (!u) return null
+  return { id: u.id, name: u.name, email: u.email }
+}
 
 function uid() {
   return `u_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`
@@ -23,22 +30,12 @@ function submissionId() {
 }
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null)
-  const [submissions, setSubmissions] = useState([])
-  const [ready, setReady] = useState(false)
+  const [user, setUser] = useState(loadUserFromSession)
+  const [submissions, setSubmissions] = useState(getSubmissions)
+  const [ready] = useState(true)
 
   const refreshSubmissions = useCallback(() => {
     setSubmissions(getSubmissions())
-  }, [])
-
-  useEffect(() => {
-    const session = getSession()
-    if (session?.userId) {
-      const u = findUserById(session.userId)
-      if (u) setUser({ id: u.id, name: u.name, email: u.email })
-    }
-    setSubmissions(getSubmissions())
-    setReady(true)
   }, [])
 
   useEffect(() => {
@@ -182,10 +179,4 @@ export function AuthProvider({ children }) {
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
-}
-
-export function useAuth() {
-  const ctx = useContext(AuthContext)
-  if (!ctx) throw new Error("useAuth must be used within AuthProvider")
-  return ctx
 }

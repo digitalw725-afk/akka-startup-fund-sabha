@@ -1,14 +1,9 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { useAuth } from "../context/AuthContext"
+import { inputClass } from "../lib/formInputClass"
+import { useAuth } from "../hooks/useAuth"
 
-const inputClass =
-  "w-full px-4 py-3 rounded-lg bg-zinc-900 border border-zinc-700 text-white placeholder:text-gray-500 focus:border-purple-500 focus:outline-none"
-
-const SubmitIdeaSection = () => {
-  const { user, submitStartup } = useAuth()
-  const navigate = useNavigate()
-
+const SubmitIdeaForm = ({ user, submitStartup, navigate }) => {
   const [startupName, setStartupName] = useState("")
   const [founderName, setFounderName] = useState(user?.name ?? "")
   const [email, setEmail] = useState(user?.email ?? "")
@@ -18,13 +13,6 @@ const SubmitIdeaSection = () => {
   const [error, setError] = useState("")
   const [success, setSuccess] = useState(false)
   const [loading, setLoading] = useState(false)
-
-  useEffect(() => {
-    if (user) {
-      setFounderName((prev) => prev || user.name)
-      setEmail((prev) => prev || user.email)
-    }
-  }, [user])
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -300,6 +288,20 @@ const SubmitIdeaSection = () => {
         </div>
       </div>
     </section>
+  )
+}
+
+const SubmitIdeaSection = () => {
+  const { user, submitStartup } = useAuth()
+  const navigate = useNavigate()
+
+  return (
+    <SubmitIdeaForm
+      key={user?.id ?? "guest"}
+      user={user}
+      submitStartup={submitStartup}
+      navigate={navigate}
+    />
   )
 }
 

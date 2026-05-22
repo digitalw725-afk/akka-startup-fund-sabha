@@ -1,33 +1,17 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { saveInvestorContactRequest } from "../lib/investorContactRequests"
-import { useAuth } from "../context/AuthContext"
+import { inputClass } from "../lib/formInputClass"
+import { useAuth } from "../hooks/useAuth"
 import { investorThemeStyles } from "../data/investorsCatalog"
 
-const inputClass =
-  "w-full px-4 py-3 rounded-lg bg-zinc-900 border border-zinc-700 text-white placeholder:text-gray-500 focus:border-purple-500 focus:outline-none"
-
-const InvestorContactModal = ({ investor, open, onClose }) => {
-  const { user } = useAuth()
-  const [founderName, setFounderName] = useState("")
-  const [email, setEmail] = useState("")
+const InvestorContactForm = ({ investor, onClose, user }) => {
+  const [founderName, setFounderName] = useState(user?.name ?? "")
+  const [email, setEmail] = useState(user?.email ?? "")
   const [startupName, setStartupName] = useState("")
   const [fundingAsk, setFundingAsk] = useState("")
   const [message, setMessage] = useState("")
   const [error, setError] = useState("")
   const [sent, setSent] = useState(false)
-
-  useEffect(() => {
-    if (!open) return
-    setFounderName(user?.name ?? "")
-    setEmail(user?.email ?? "")
-    setStartupName("")
-    setFundingAsk("")
-    setMessage("")
-    setError("")
-    setSent(false)
-  }, [open, user, investor?.id])
-
-  if (!open || !investor) return null
 
   const ts = investorThemeStyles[investor.theme]
 
@@ -192,6 +176,20 @@ const InvestorContactModal = ({ investor, open, onClose }) => {
         </div>
       </div>
     </div>
+  )
+}
+
+const InvestorContactModal = ({ investor, open, onClose }) => {
+  const { user } = useAuth()
+  if (!open || !investor) return null
+
+  return (
+    <InvestorContactForm
+      key={`${investor.id}-${user?.id ?? "guest"}`}
+      investor={investor}
+      onClose={onClose}
+      user={user}
+    />
   )
 }
 

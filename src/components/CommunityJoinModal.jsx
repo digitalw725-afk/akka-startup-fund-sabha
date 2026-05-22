@@ -1,30 +1,15 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { saveCommunityJoinRequest } from "../lib/communityRequests"
-import { useAuth } from "../context/AuthContext"
+import { inputClass } from "../lib/formInputClass"
+import { useAuth } from "../hooks/useAuth"
 
-const inputClass =
-  "w-full px-4 py-3 rounded-lg bg-zinc-900 border border-zinc-700 text-white placeholder:text-gray-500 focus:border-purple-500 focus:outline-none"
-
-const CommunityJoinModal = ({ community, open, onClose }) => {
-  const { user } = useAuth()
-  const [fullName, setFullName] = useState("")
-  const [email, setEmail] = useState("")
+const CommunityJoinForm = ({ community, onClose, user }) => {
+  const [fullName, setFullName] = useState(user?.name ?? "")
+  const [email, setEmail] = useState(user?.email ?? "")
   const [organization, setOrganization] = useState("")
   const [message, setMessage] = useState("")
   const [error, setError] = useState("")
   const [sent, setSent] = useState(false)
-
-  useEffect(() => {
-    if (!open) return
-    setFullName(user?.name ?? "")
-    setEmail(user?.email ?? "")
-    setOrganization("")
-    setMessage("")
-    setError("")
-    setSent(false)
-  }, [open, user, community?.id])
-
-  if (!open || !community) return null
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -175,6 +160,20 @@ const CommunityJoinModal = ({ community, open, onClose }) => {
         </div>
       </div>
     </div>
+  )
+}
+
+const CommunityJoinModal = ({ community, open, onClose }) => {
+  const { user } = useAuth()
+  if (!open || !community) return null
+
+  return (
+    <CommunityJoinForm
+      key={`${community.id}-${user?.id ?? "guest"}`}
+      community={community}
+      onClose={onClose}
+      user={user}
+    />
   )
 }
 

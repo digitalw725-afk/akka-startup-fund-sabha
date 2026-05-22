@@ -1,8 +1,5 @@
 import { Link } from "react-router-dom"
 
-const inputClass =
-  "w-full px-4 py-3 rounded-lg bg-zinc-900 border border-zinc-700 text-white placeholder:text-gray-500 focus:border-purple-500 focus:outline-none"
-
 const AuthFormLayout = ({ title, subtitle, children, footer }) => (
   <section className="px-4 sm:px-8 py-16 pb-24 min-h-[70vh] flex items-center justify-center">
     <div className="w-full max-w-md">
@@ -19,5 +16,4 @@ const AuthFormLayout = ({ title, subtitle, children, footer }) => (
   </section>
 )
 
-export { inputClass }
 export default AuthFormLayout
