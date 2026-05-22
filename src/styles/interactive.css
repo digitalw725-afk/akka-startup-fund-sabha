@@ -1,0 +1,138 @@
+/* Targeted effects: buttons, headings, images — not full-page motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .akka-btn,
+  .akka-btn-outline,
+  .akka-heading,
+  .akka-heading-hero,
+  .akka-img-wrap img {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .akka-btn:hover,
+  .akka-btn-outline:hover,
+  .akka-img-wrap:hover img {
+    transform: none !important;
+  }
+}
+
+/* Buttons */
+.akka-btn {
+  transition:
+    transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.akka-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -8px rgb(147 51 234 / 0.55);
+}
+
+.akka-btn:active {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -6px rgb(147 51 234 / 0.4);
+}
+
+.akka-btn-outline {
+  transition:
+    transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.akka-btn-outline:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px -10px rgb(255 255 255 / 0.2);
+}
+
+.akka-btn-outline:active {
+  transform: translateY(-1px);
+}
+
+/* Section headings — soft entrance + hover accent */
+@keyframes akka-heading-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.akka-heading {
+  transition:
+    color 0.35s ease,
+    letter-spacing 0.35s ease,
+    text-shadow 0.35s ease;
+  animation: akka-heading-in 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.akka-heading:hover {
+  color: rgb(233 213 255);
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 24px rgb(168 85 247 / 0.35);
+}
+
+.akka-heading-dark:hover {
+  color: rgb(88 28 135);
+  text-shadow: none;
+}
+
+@keyframes akka-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.akka-heading-hero {
+  animation: akka-hero-in 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  transition:
+    color 0.4s ease,
+    text-shadow 0.4s ease;
+}
+
+.akka-heading-hero:hover {
+  text-shadow: 0 0 32px rgb(168 85 247 / 0.45);
+}
+
+/* Card / section titles (gray-900 on white cards) */
+.akka-card-title {
+  transition: color 0.3s ease;
+}
+
+.akka-card-title:hover {
+  color: rgb(124 58 237);
+}
+
+/* Images — zoom + slight lift on hover */
+.akka-img-wrap {
+  overflow: hidden;
+  transition:
+    transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.4s ease;
+}
+
+.akka-img-wrap:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px -12px rgb(0 0 0 / 0.45);
+}
+
+.akka-img-wrap img {
+  transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.akka-img-wrap:hover img {
+  transform: scale(1.06);
+}
